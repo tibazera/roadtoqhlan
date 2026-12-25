@@ -111,7 +111,7 @@ export function DonateBox() {
           <p className="mt-3 break-all font-mono text-sm">{REVOLUT_URL.replace("https://", "")}</p>
           <p className="mt-3 text-sm text-dim">You do not need a Revolut account. Add your nickname to the payment note so we can identify it. The account belongs to {CONTACT.discordName}, one of the organizers. Your bank or card may charge fees.</p>
         </div>
-        <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/revolut-qr.png`} alt={`QR code for ${REVOLUT_URL}`} width={180} height={180} unoptimized className="mx-auto" />
+        <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/revolut-qr.png`} alt={`QR code for ${REVOLUT_URL}`} width={180} height={180} unoptimized className="mx-auto rounded-2xl" />
       </div>
       <p className="mt-4 text-sm text-dim">Giving is always optional. Can&apos;t donate? Sharing our journey helps too. No amount guarantees the trip. <Link href="/transparency#policy" className="text-ember underline">How funds are held and released</Link>.</p>
     </div>
