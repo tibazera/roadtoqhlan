@@ -1,4 +1,4 @@
-import { BUDGET, EUR_RATE, FUNDRAISING_GOAL_EUR, brlToEur, budgetTotals, type CostStatus } from "@/lib/campaign";
+import { BUDGET, EUR_RATE, FUNDRAISING_GOAL_EUR, PLAYERS, brlToEur, budgetTotals, type CostStatus } from "@/lib/campaign";
 import { BUDGET_HISTORY, FLIGHT_QUOTES, FUNDS, LEDGER, expensesPaidEur, netDonationsEur } from "@/content/ledger";
 import { fundingProgress } from "@/lib/flight";
 import { CountUp } from "@/components/site/Motion";
@@ -74,19 +74,11 @@ export function BudgetNotice() {
 }
 
 export function SplitExplainer() {
-  const t = budgetTotals();
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <div className="hud p-5">
-        <p className="eyebrow">We ask the community for</p>
-        <p className="display mt-2 text-5xl font-extrabold">{eur(FUNDRAISING_GOAL_EUR)}</p>
-        <p className="mt-2 text-dim">Flights, shared accommodation and equipment rental only, toward an estimated {eur(t.totalEur)}. Voluntary, never expected.</p>
-      </div>
-      <div className="hud p-5">
-        <p className="eyebrow">The players cover</p>
-        <p className="display mt-2 text-5xl font-extrabold">{eur(t.playersShareEur)}+</p>
-        <p className="mt-2 text-dim">The remainder of the estimated costs, plus food, drinks, sightseeing and all personal expenses. We are putting in our own money too.</p>
-      </div>
+    <div className="hud p-5">
+      <p className="eyebrow">Community goal</p>
+      <p className="display mt-2 text-5xl font-extrabold">{eur(FUNDRAISING_GOAL_EUR)}</p>
+      <p className="mt-2 text-dim">{eur(FUNDRAISING_GOAL_EUR / PLAYERS)} for each of the four players, toward flights, shared accommodation and equipment rental. Voluntary, never expected.</p>
     </div>
   );
 }
