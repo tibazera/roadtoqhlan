@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import fs from "node:fs";
 import path from "node:path";
-import { BANK_DETAILS, CLUB, FAQ, MILESTONES, SPONSOR_TYPES, TEAM, type Player } from "@/content/site";
+import { BANK_DETAILS, CLUB, CONTACT, FAQ, MILESTONES, SPONSOR_TYPES, TEAM, type Player } from "@/content/site";
 import { Reveal } from "@/components/site/Reveal";
 import { TimelineRail } from "@/components/site/Motion";
 
@@ -115,7 +115,7 @@ export function DonateBox() {
           <p className="mt-3 text-sm text-dim">The account is held by one of the organizers. Add your nickname to the transfer reference so we can identify it. Your bank may charge transfer or conversion fees.</p>
         </div>
       ) : (
-        <p className="mt-5 border border-dashed border-line p-3 text-sm text-dim">Donations are not open yet. Contributions will be made by direct bank transfer, and the account details will be published here.</p>
+        <p className="mt-5 border border-ember/60 p-4">Want to help? <strong>Message {CONTACT.discordName} on Discord first.</strong> <span className="text-dim">Contributions are made by direct bank transfer, and the account details will be published here later.</span></p>
       )}
       <p className="mt-4 text-sm text-dim">Giving is always optional. Can&apos;t donate? Sharing our journey helps too. No amount guarantees the trip. <Link href="/transparency#policy" className="text-ember underline">How funds are held and released</Link>.</p>
     </div>

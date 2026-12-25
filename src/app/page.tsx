@@ -3,7 +3,7 @@ import FlightGlobe from "@/components/flight/FlightGlobe";
 import { FUNDRAISING_GOAL_EUR } from "@/lib/campaign";
 import { netDonationsEur } from "@/content/ledger";
 import { Reveal } from "@/components/site/Reveal";
-import { BudgetNotice, BudgetTable, SplitExplainer } from "@/components/sections/Finance";
+import { SplitExplainer } from "@/components/sections/Finance";
 import { DonateBox, FaqList, TeamGrid } from "@/components/sections/Community";
 
 function Block({ eyebrow, title, href, cta, children }: { eyebrow: string; title: string; href?: string; cta?: string; children: React.ReactNode }) {
@@ -33,7 +33,7 @@ export default function Home() {
         </p>
         <div className="relative mt-7 flex flex-wrap justify-center gap-3">
           <a href="#support" className="bg-ember px-6 py-3 font-semibold text-black hover:bg-blood hover:text-white">Support Our Journey</a>
-          <Link href="/budget" className="border border-line px-6 py-3 font-semibold hover:border-ember">See Our Budget</Link>
+          <Link href="/budget" className="border border-line px-6 py-3 font-semibold hover:border-ember">See Our Goal</Link>
         </div>
         <p className="relative mt-4 font-mono text-xs text-dim">Campaign launches December 25, 2026 · Help Us Cross the Ocean</p>
       </section>
@@ -44,8 +44,8 @@ export default function Home() {
         <p className="max-w-3xl text-lg text-dim"><strong className="text-fg">Four players, one passion, one shared goal: getting to QHLAN 2028.</strong> We are not asking the community to pay for a vacation. We are asking for voluntary help with a portion of essential travel costs, because flying from Brazil to Europe is far more expensive for us. We are putting in our own money too. Every contribution is optional, and we are grateful for all of it.</p>
       </Block>
       <Block eyebrow="Meet the team" title="The lineup" href="/team" cta="Meet the team"><TeamGrid /></Block>
-      <Block eyebrow="Where your money goes" title="Every cost in the open" href="/transparency" cta="Full financial transparency">
-        <div className="grid gap-5"><SplitExplainer /><BudgetTable /><BudgetNotice /></div>
+      <Block eyebrow="Where your money goes" title="Getting us to Sweden" href="/transparency" cta="Full financial transparency">
+        <SplitExplainer />
       </Block>
       <section id="support" className="mx-auto max-w-3xl px-4 py-16"><DonateBox /></section>
       <Block eyebrow="FAQ" title="Questions, answered" href="/faq" cta="All questions"><FaqList /></Block>

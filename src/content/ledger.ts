@@ -15,24 +15,7 @@ export type LedgerEntry = {
   updatedAt: string;
 };
 
-export type FlightQuote = {
-  airline: string;
-  from: string;
-  to: string;
-  dates: string;
-  roundTripPrice: number;
-  currency: string;
-  researchedOn: string;
-  sourceUrl: string;
-  evidenceUrl: string | null;
-};
-
-export type BudgetChange = { date: string; previousEur: number; newEur: number; reason: string };
-
 export const LEDGER: LedgerEntry[] = [];
-export const FLIGHT_QUOTES: FlightQuote[] = [];
-export const BUDGET_HISTORY: BudgetChange[] = [];
-
 /** Verified figures. Update only from the bank account statement. */
 export const FUNDS = {
   grossDonationsEur: 0,

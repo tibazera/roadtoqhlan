@@ -86,10 +86,10 @@ export type Milestone = {
 
 export const MILESTONES: Milestone[] = [
   { id: "launch", title: "Campaign launched", when: "Dec 25, 2026", detail: "The journey starts on Christmas Day.", verified: true },
-  { id: "budget", title: "Initial budget published", when: "Dec 2026", detail: "Every estimate in the open, clearly labelled as an estimate.", verified: true },
+  { id: "budget", title: "Community goal published", when: "Dec 2026", detail: "€4,000 for four players.", verified: true },
   { id: "docs", title: "Player documentation verified", when: "2027", detail: "Passports and travel paperwork confirmed for each player.", verified: false },
   { id: "dates", title: "Official QHLAN 2028 dates announced", when: "TBA", detail: "Season is summer; exact dates and venue are not yet announced.", verified: false },
-  { id: "quotes", title: "Flight quotes updated", when: "After dates", detail: "Dated, sourced quotes replace estimates.", verified: false },
+  { id: "quotes", title: "Flight prices researched", when: "After dates", detail: "Real prices once the event dates are known.", verified: false },
   { id: "lodging", title: "Accommodation options researched", when: "2027–2028", detail: "Affordable shared lodging near the venue.", verified: false },
   { id: "funding", title: "Fundraising milestones reached", when: "Ongoing", detail: "Green, Yellow and Red Armor at 25%, 50% and 75%.", verified: false },
   { id: "evaluation", title: "Financial evaluation & travel planning", when: "~6 months before", detail: "Decide on bookings from what is actually raised.", verified: false },
@@ -102,10 +102,10 @@ export const MILESTONES: Milestone[] = [
 ];
 
 export const FAQ = [
-  { q: "Are you asking the community to pay for the whole trip?", a: "No. We ask for voluntary help with three things only: round-trip flights, affordable shared accommodation, and equipment rental if gear cannot be borrowed. The players pay for the rest themselves, including event tickets, food, sightseeing and personal expenses." },
+  { q: "Are you asking the community to pay for the whole trip?", a: "No. Our goal is €4,000, or €1,000 per player, and it goes to the flights first. If there is money left after that, it helps with an Airbnb, hardware rental and other trip costs. The players pay for whatever is not covered." },
   { q: "Why is travel so expensive for Brazilian players?", a: "Flights from São Paulo to Stockholm are costly, and the exchange rate multiplies every euro. Between work, family and everyday expenses, a trip like this is hard to fund alone." },
-  { q: "Are the numbers final?", a: "No. Every figure is a preliminary estimate. Once official QHLAN 2028 dates and venue are announced, we update the full budget and keep a public history of each change." },
-  { q: "How do I know my money is used properly?", a: "Our Financial Transparency page lists every expense with its status (estimated, quoted, booked, paid, cancelled), the receipt where available, and fees. Donations shown are only those checked against the bank account statement." },
+  { q: "Are the numbers final?", a: "No. €4,000 is our goal, but we cannot know the real cost of the trip until the QHLAN 2028 dates and venue are announced. We will share real prices when we have them." },
+  { q: "How do I know my money is used properly?", a: "Our Financial Transparency page lists what came in and every expense, with the receipt where available. Donations shown are only those checked against the bank account statement." },
   { q: "What if the goal is not reached, the event is cancelled, or a player cannot travel?", a: "Our proposed policy: contributions go by direct transfer to an international bank account held by one of the organizers, and are spent only as milestones are reached. There is no payment platform or independent host in between. If the goal is not reached by the decision checkpoint, we plan to return contributions by bank transfer (bank and conversion fees may not be recoverable). This is a draft pending organizer confirmation. See Financial Transparency." },
   { q: "Does reaching the goal mean the trip is guaranteed?", a: "No. Funding progress and travel booking are tracked separately. Flights count as booked only when a booking record is published." },
   { q: "Can I help without donating?", a: "Absolutely. Sharing our journey, joining the Discord and following the updates all help. There is never any pressure to give." },
@@ -126,5 +126,7 @@ export const BANK_DETAILS: { label: string; value: string }[] = [];
 
 export const CONTACT = {
   email: null as string | null, // TODO: set campaign contact e-mail
+  /** Person to message on Discord before donating. */
+  discordName: "Tiba",
   discord: null as string | null, // TODO: set community invite
 };
