@@ -7,7 +7,7 @@ export function CountUp({ to, prefix = "", suffix = "" }: { to: number; prefix?:
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10%" });
   const reduce = useReducedMotion();
-  const [v, setV] = useState(0);
+  const [v, setV] = useState(to); // real value in the static HTML; the animation replays from 0
   useEffect(() => {
     if (!inView || reduce) return;
     const c = animate(0, to, { duration: 1.4, ease: "easeOut", onUpdate: (x) => setV(x) });

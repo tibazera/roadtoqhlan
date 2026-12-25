@@ -117,22 +117,15 @@ export function Dashboard() {
   const net = netDonationsEur();
   const pct = Math.floor(fundingProgress(net, FUNDRAISING_GOAL_EUR) * 100);
   const paid = expensesPaidEur();
-  const t = budgetTotals();
   const cards: [string, number | null, string, string][] = [
-    ["Gross donations", FUNDS.grossDonationsEur, "€ ", ""],
-    ["Fees (bank + conversion)", FUNDS.feesEur, "€ ", ""],
-    ["Net funds received", net, "€ ", ""],
-    ["Community goal", FUNDRAISING_GOAL_EUR, "€ ", ""],
+    ["Raised", net, "€ ", ""],
+    ["Goal", FUNDRAISING_GOAL_EUR, "€ ", ""],
     ["Funded", pct, "", "%"],
-    ["Supporters", FUNDS.supporters, "", ""],
-    ["Expenses paid", paid, "€ ", ""],
-    ["Campaign balance", Math.round((net - paid) * 100) / 100, "€ ", ""],
-    ["Players' verified contribution", FUNDS.playersVerifiedContributionEur, "€ ", ""],
-    ["Estimated remaining expenses", Math.max(0, t.totalEur - paid), "€ ", ""],
+    ["Spent", paid, "€ ", ""],
   ];
   return (
     <div>
-      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {cards.map(([k, n, pre, suf]) => (
           <div key={k} className="hud p-4">
             <dt className="font-mono text-[10px] uppercase tracking-wider text-dim">{k}</dt>
@@ -140,7 +133,7 @@ export function Dashboard() {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-dim">Last financial update: {FUNDS.lastUpdate ?? "no contributions recorded yet"}. Figures come only from the bank account statement.</p>
+      <p className="mt-3 text-xs text-dim">Last financial update: {FUNDS.lastUpdate ?? "no contributions recorded yet"}. Raised is net of bank and conversion fees. Figures come only from the bank account statement.</p>
     </div>
   );
 }
@@ -192,9 +185,7 @@ export function PolicyDraft() {
     ["Release by milestones", "No money is spent before the goal is reached. Once it is, funds are paid out only against real expenses with receipts, and every payment appears in the public ledger."],
     ["If the goal is not reached", "At the decision checkpoint (about six months before QHLAN) we plan to offer to return contributions by bank transfer instead of spending them."],
     ["Limits on refunds", "Returns are made manually by bank transfer. Bank and currency conversion fees may not be recoverable, and we may need to contact you to confirm where to send the money."],
-    ["If the event or trip is cancelled", "To be decided by the organizers. We intend to follow the same return approach."],
-    ["If a player cannot travel", "To be decided. Funds would only cover the remaining players' approved costs."],
-    ["Unused funds", "To be decided. Any surplus would be disclosed publicly."],
+    ["Still to be decided", "What happens if the event is cancelled, if a player cannot travel, or if money is left over. We will publish the decision here."],
   ];
   return (
     <div id="policy" className="hud p-5">
