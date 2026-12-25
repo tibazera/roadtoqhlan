@@ -79,6 +79,7 @@ export function SplitExplainer() {
       <p className="eyebrow">Community goal</p>
       <p className="display mt-2 text-5xl font-extrabold">{eur(FUNDRAISING_GOAL_EUR)}</p>
       <p className="mt-2 text-dim">{eur(FUNDRAISING_GOAL_EUR / PLAYERS)} for each of the four players, toward flights, shared accommodation and equipment rental. Voluntary, never expected.</p>
+      <p className="mt-3 text-dim">Most of it goes to the round-trip flights, which are by far the biggest cost. As contributions come in, we will update the amount raised here on the site and show how the money is being divided.</p>
     </div>
   );
 }
