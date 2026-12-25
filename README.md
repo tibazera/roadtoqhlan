@@ -42,4 +42,4 @@ The static export is written to `out/`. Local development keeps the server-based
 - `src/content/supporters.ts`: verified supporters who consented to publication.
 - `public/team/`: player photos.
 
-Donations remain disabled until the launch date and a hosted payment link are configured through `NEXT_PUBLIC_DONATION_URL`. Admin authentication is not connected; the admin page is informational. Never commit private donor information, credentials, or unredacted receipts.
+Donations are made by direct bank transfer and stay closed until `BANK_DETAILS` is filled in `src/content/site.ts` (these details are public). Admin authentication is not connected; the admin page is informational. Never commit private donor information, credentials, or unredacted receipts.

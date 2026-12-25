@@ -15,7 +15,6 @@ export function Footer() {
           <li><Link className="hover:text-fg" href="/transparency">Financial Transparency</Link></li>
           <li><Link className="hover:text-fg" href="/faq">FAQ</Link></li>
           <li><Link className="hover:text-fg" href="/contact">Contact</Link></li>
-          <li><Link className="hover:text-fg" href="/admin">Organizer login</Link></li>
         </ul>
       </div>
     </footer>

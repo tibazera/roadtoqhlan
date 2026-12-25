@@ -2,17 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import fs from "node:fs";
 import path from "node:path";
-import { CLUB, FAQ, LAUNCH_DATE, MILESTONES, SPONSOR_TYPES, TEAM, type Player } from "@/content/site";
+import { BANK_DETAILS, CLUB, FAQ, MILESTONES, SPONSOR_TYPES, TEAM, type Player } from "@/content/site";
 import { Reveal } from "@/components/site/Reveal";
 import { TimelineRail } from "@/components/site/Motion";
-import { DonateAction } from "@/components/sections/DonateAction";
 
-const DONATION_URL = process.env.NEXT_PUBLIC_DONATION_URL || null; // hosted provider page; chosen after eligibility check
 const AMOUNTS = [5, 10, 20, 50, 100];
-
-function Placeholder({ what }: { what: string }) {
-  return <span className="border border-dashed border-line px-2 py-0.5 text-xs text-dim">{what} — placeholder, awaiting the player</span>;
-}
 
 /** Drop a file named <nick>.jpg (lowercase) into public/team/ and it appears automatically. */
 function photoFor(p: Player): string | null {
@@ -32,18 +26,19 @@ function PlayerCard({ p, i }: { p: Player; i: number }) {
     <Reveal delay={i * 80}>
       <article className="hud h-full p-5">
         <div className="relative grid aspect-[3/4] place-items-center overflow-hidden border border-dashed border-line bg-bg text-dim">
-          {photo ? <Image src={photo} alt={p.nick} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" style={{ objectPosition: PHOTO_POS[p.nick.toLowerCase()] ?? "50% 50%" }} /> : <span className="font-mono text-xs">PHOTO PLACEHOLDER</span>}
+          {photo ? <Image src={photo} alt={p.nick} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" style={{ objectPosition: PHOTO_POS[p.nick.toLowerCase()] ?? "50% 50%" }} /> : <span className="font-mono text-xs">{p.status === "tba" ? "4TH PLAYER" : "PHOTO COMING SOON"}</span>}
         </div>
         <h3 className="display mt-4 text-4xl font-extrabold">{p.nick}</h3>
         <p className={`font-mono text-[11px] uppercase tracking-wider ${p.status === "confirmed" ? "text-green" : "text-yellow"}`}>
-          {p.status === "confirmed" ? "Planned participant" : "To be announced"}
+          {p.status === "confirmed" ? "Planned participant" : "Not decided yet"}
         </p>
+        {p.status === "tba" && <p className="mt-4 text-sm text-dim">The fourth player has not been chosen yet. We will announce the name here.</p>}
         {p.from && <p className="mt-2 text-sm text-dim">From {p.from}</p>}
         {p.qhlan && <p className="mt-2 inline-block border border-ember/60 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ember">{p.qhlan}</p>}
         <dl className="mt-4 grid gap-3 text-sm">
-          <div><dt className="text-dim">Bio</dt><dd>{p.bio ?? <Placeholder what="Bio" />}</dd></div>
-          <div><dt className="text-dim">Favorite maps</dt><dd>{p.maps?.join(", ") ?? <Placeholder what="Maps" />}</dd></div>
-          <div><dt className="text-dim">Message to the community</dt><dd>{p.message ? <q className="italic">{p.message}</q> : <Placeholder what="Message" />}</dd></div>
+          {p.bio && <div><dt className="text-dim">Bio</dt><dd>{p.bio}</dd></div>}
+          {p.maps && <div><dt className="text-dim">Favorite maps</dt><dd>{p.maps.join(", ")}</dd></div>}
+          {p.message && <div><dt className="text-dim">Message to the community</dt><dd><q className="italic">{p.message}</q></dd></div>}
         </dl>
         {photo && PHOTO_CREDIT[p.nick.toLowerCase()] && <p className="mt-4 text-[11px] text-dim">{PHOTO_CREDIT[p.nick.toLowerCase()]}</p>}
         {p.source && <p className="mt-2 text-xs text-dim">Source: <a className="underline hover:text-fg" href={p.source.href} rel="noopener noreferrer" target="_blank">{p.source.label}</a></p>}
@@ -55,7 +50,7 @@ function PlayerCard({ p, i }: { p: Player; i: number }) {
 export function TeamGrid() {
   return (
     <div>
-      <p className="hud mb-4 p-4 text-lg">All four represent <strong className="text-ember">{CLUB.name}</strong>, the team currently competing in the {CLUB.competition}.</p>
+      <p className="hud mb-4 p-4 text-lg">GT, Mur and Tiba represent <strong className="text-ember">{CLUB.name}</strong>, the team currently competing in the {CLUB.competition}.</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{TEAM.map((p, i) => <PlayerCard key={p.nick} p={p} i={i} />)}</div>
       <p className="mt-4 text-sm text-dim">The final lineup depends on passports, documentation and travel arrangements, and is subject to confirmation.</p>
     </div>
@@ -101,11 +96,27 @@ export function DonateBox() {
     <div className="hud p-6">
       <p className="eyebrow">Support our journey</p>
       <p className="display mt-2 text-4xl font-extrabold">Every contribution brings us a little closer.</p>
+      <div className="mt-4 grid gap-3 text-dim">
+        <p>We know this is a lot of money. But we have almost a year and a half to raise it, and if every player chips in with whatever small amount they can, we believe we can get there.</p>
+        <p>Thank you to everyone, even if all you do is share the project. That already means a lot to us.</p>
+      </div>
       <div className="mt-5 flex flex-wrap gap-2" aria-label="Suggested amounts">
         {AMOUNTS.map((a) => <span key={a} className="border border-line px-4 py-2 font-mono">€{a}</span>)}
         <span className="border border-line px-4 py-2 font-mono text-dim">Custom</span>
       </div>
-      <DonateAction url={DONATION_URL} launchDate={LAUNCH_DATE} />
+      {BANK_DETAILS.length > 0 ? (
+        <div className="mt-5 border border-ember/60 p-4">
+          <p className="font-semibold">Direct bank transfer</p>
+          <dl className="mt-3 grid gap-3">
+            {BANK_DETAILS.map((d) => (
+              <div key={d.label}><dt className="font-mono text-[11px] uppercase tracking-wider text-dim">{d.label}</dt><dd className="select-all break-all font-mono">{d.value}</dd></div>
+            ))}
+          </dl>
+          <p className="mt-3 text-sm text-dim">The account is held by one of the organizers. Add your nickname to the transfer reference so we can identify it. Your bank may charge transfer or conversion fees.</p>
+        </div>
+      ) : (
+        <p className="mt-5 border border-dashed border-line p-3 text-sm text-dim">Donations are not open yet. Contributions will be made by direct bank transfer, and the account details will be published here.</p>
+      )}
       <p className="mt-4 text-sm text-dim">Giving is always optional. Can&apos;t donate? Sharing our journey helps too. No amount guarantees the trip. <Link href="/transparency#policy" className="text-ember underline">How funds are held and released</Link>.</p>
     </div>
   );

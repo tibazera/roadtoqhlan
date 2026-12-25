@@ -33,7 +33,7 @@ export const LEDGER: LedgerEntry[] = [];
 export const FLIGHT_QUOTES: FlightQuote[] = [];
 export const BUDGET_HISTORY: BudgetChange[] = [];
 
-/** Verified figures. Update only from the payment provider's records. */
+/** Verified figures. Update only from the bank account statement. */
 export const FUNDS = {
   grossDonationsEur: 0,
   feesEur: 0,

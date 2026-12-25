@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "The lineup" };
 export default function Page() {
   return (
     <>
-      <PageHead eyebrow="Meet the team" title="The lineup" lead="GT, Tiba and Mur are planned participants. The fourth player is still to be announced." />
+      <PageHead eyebrow="Meet the team" title="The lineup" lead="GT, Tiba and Mur are planned participants. The fourth player has not been decided yet." />
       <div className="mx-auto max-w-6xl px-4 pb-20"><TeamGrid /></div>
     </>
   );

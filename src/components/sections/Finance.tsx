@@ -127,7 +127,7 @@ export function Dashboard() {
   const t = budgetTotals();
   const cards: [string, number | null, string, string][] = [
     ["Gross donations", FUNDS.grossDonationsEur, "€ ", ""],
-    ["Fees (platform + conversion)", FUNDS.feesEur, "€ ", ""],
+    ["Fees (bank + conversion)", FUNDS.feesEur, "€ ", ""],
     ["Net funds received", net, "€ ", ""],
     ["Community goal", FUNDRAISING_GOAL_EUR, "€ ", ""],
     ["Funded", pct, "", "%"],
@@ -147,7 +147,7 @@ export function Dashboard() {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-dim">Last financial update: {FUNDS.lastUpdate ?? "no contributions recorded yet"}. Figures come only from verified payment-provider records.</p>
+      <p className="mt-3 text-xs text-dim">Last financial update: {FUNDS.lastUpdate ?? "no contributions recorded yet"}. Figures come only from the bank account statement.</p>
     </div>
   );
 }
@@ -195,17 +195,17 @@ export function BudgetHistory() {
 
 export function PolicyDraft() {
   const items: [string, string][] = [
-    ["How funds are held", "Contributions are meant to stay with the payment platform or fiscal host, not in a player's personal account. This applies only once the host is confirmed and agrees to it."],
+    ["How funds are held", "Contributions go by direct bank transfer to an international account held by one of the organizers. We chose this to avoid platform fees. It also means no payment platform or independent host holds the money, so we publish what comes in and what goes out."],
     ["Release by milestones", "No money is spent before the goal is reached. Once it is, funds are paid out only against real expenses with receipts, and every payment appears in the public ledger."],
-    ["If the goal is not reached", "At the decision checkpoint (about six months before QHLAN) we plan to offer to return contributions through the same platform instead of spending them."],
-    ["Limits on refunds", "Platforms may not return their processing fees, and card refunds usually have a time limit. Older contributions may need a manual return. This is still to be confirmed with the host."],
+    ["If the goal is not reached", "At the decision checkpoint (about six months before QHLAN) we plan to offer to return contributions by bank transfer instead of spending them."],
+    ["Limits on refunds", "Returns are made manually by bank transfer. Bank and currency conversion fees may not be recoverable, and we may need to contact you to confirm where to send the money."],
     ["If the event or trip is cancelled", "To be decided by the organizers. We intend to follow the same return approach."],
     ["If a player cannot travel", "To be decided. Funds would only cover the remaining players' approved costs."],
     ["Unused funds", "To be decided. Any surplus would be disclosed publicly."],
   ];
   return (
     <div id="policy" className="hud p-5">
-      <p className="eyebrow">Draft — pending organizer approval and fiscal host confirmation, not final</p>
+      <p className="eyebrow">Draft — pending organizer approval, not final</p>
       <dl className="mt-3 grid gap-4">
         {items.map(([k, v]) => (<div key={k}><dt className="font-semibold">{k}</dt><dd className="text-dim">{v}</dd></div>))}
       </dl>

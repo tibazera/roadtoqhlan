@@ -19,7 +19,7 @@ export default function Page() {
           <div className="hud p-5">
             <h2 className="display text-3xl font-extrabold">How the wall works</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-dim">
-              <li>Add a name or nickname and, if you like, a short message (up to 280 characters) when you donate.</li>
+              <li>Put your nickname in the bank transfer reference, then contact us if you want to be listed, with a short message if you like (up to 280 characters).</li>
               <li>Name, message and amount each need your own consent. Amounts stay hidden unless you agree.</li>
               <li>We list only payments we have verified, and review every message before it goes live.</li>
               <li>Want to be removed? Contact us and we will take you off.</li>

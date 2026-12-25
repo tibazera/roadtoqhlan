@@ -1,7 +1,5 @@
 /** Editable campaign content. Nothing here is invented: unknown = null/TBA, rendered as a labelled placeholder. */
 
-export const LAUNCH_DATE = "2026-12-25";
-
 export const NAV = [
   { href: "/story", label: "Our Story" },
   { href: "/team", label: "Team" },
@@ -35,7 +33,7 @@ export type Player = {
 
 const empty = { photo: null, bio: null, history: null, maps: null, achievements: null, message: null, links: [], video: null, qhlan: null, from: null, source: null };
 
-/** Team all four currently represent. Stated by the campaign organizers; update if it changes. */
+/** Team the confirmed players currently represent. Stated by the campaign organizers; update if it changes. */
 export const CLUB = { name: "Falling in Reverse", competition: "QWLeague" };
 
 const WIKI = "QuakeWorld Wiki (quakeworld.nu), checked 2026-11-14";
@@ -85,7 +83,7 @@ export type Milestone = {
 };
 
 export const MILESTONES: Milestone[] = [
-  { id: "launch", title: "Campaign launched", when: "Dec 25, 2026", detail: "The journey starts on Christmas Day.", verified: false },
+  { id: "launch", title: "Campaign launched", when: "Dec 25, 2026", detail: "The journey starts on Christmas Day.", verified: true },
   { id: "budget", title: "Initial budget published", when: "Dec 2026", detail: "Every estimate in the open, clearly labelled as an estimate.", verified: true },
   { id: "docs", title: "Player documentation verified", when: "2027", detail: "Passports and travel paperwork confirmed for each player.", verified: false },
   { id: "dates", title: "Official QHLAN 2028 dates announced", when: "TBA", detail: "Season is summer; exact dates and venue are not yet announced.", verified: false },
@@ -102,11 +100,11 @@ export const MILESTONES: Milestone[] = [
 ];
 
 export const FAQ = [
-  { q: "Are you asking the community to pay for the whole trip?", a: "No. We ask for voluntary help with three things only: round-trip flights, affordable shared accommodation, and equipment rental if gear cannot be borrowed. The players pay for the rest themselves: tickets are partly covered by the goal, and food, sightseeing and personal expenses are entirely ours." },
+  { q: "Are you asking the community to pay for the whole trip?", a: "No. We ask for voluntary help with three things only: round-trip flights, affordable shared accommodation, and equipment rental if gear cannot be borrowed. The players pay for the rest themselves, including event tickets, food, sightseeing and personal expenses." },
   { q: "Why is travel so expensive for Brazilian players?", a: "Flights from São Paulo to Stockholm are costly, and the exchange rate multiplies every euro. Between work, family and everyday expenses, a trip like this is hard to fund alone." },
   { q: "Are the numbers final?", a: "No. Every figure is a preliminary estimate. Once official QHLAN 2028 dates and venue are announced, we update the full budget and keep a public history of each change." },
-  { q: "How do I know my money is used properly?", a: "Our Financial Transparency page lists every expense with its status (estimated, quoted, booked, paid, cancelled), the receipt where available, and fees. Donations shown are only those verified through the payment provider." },
-  { q: "What if the goal is not reached, the event is cancelled, or a player cannot travel?", a: "Our proposed policy: funds are released only as milestones are reached, and until then they stay with the payment platform or fiscal host, not with the players. If the goal is not reached by the decision checkpoint, we plan to return contributions through the platform where its rules allow (processing fees may not be recoverable). This is a draft pending organizer and host confirmation. See Financial Transparency." },
+  { q: "How do I know my money is used properly?", a: "Our Financial Transparency page lists every expense with its status (estimated, quoted, booked, paid, cancelled), the receipt where available, and fees. Donations shown are only those checked against the bank account statement." },
+  { q: "What if the goal is not reached, the event is cancelled, or a player cannot travel?", a: "Our proposed policy: contributions go by direct transfer to an international bank account held by one of the organizers, and are spent only as milestones are reached. There is no payment platform or independent host in between. If the goal is not reached by the decision checkpoint, we plan to return contributions by bank transfer (bank and conversion fees may not be recoverable). This is a draft pending organizer confirmation. See Financial Transparency." },
   { q: "Does reaching the goal mean the trip is guaranteed?", a: "No. Funding progress and travel booking are tracked separately. Flights count as booked only when a booking record is published." },
   { q: "Can I help without donating?", a: "Absolutely. Sharing our journey, joining the Discord and following the updates all help. There is never any pressure to give." },
 ];
@@ -117,6 +115,12 @@ export const SPONSOR_TYPES = [
   { title: "Equipment loans", detail: "Monitors, mice, keyboards or a PC for the event.", kind: "in-kind" },
   { title: "Travel partnerships", detail: "Travel services, baggage or transport support.", kind: "in-kind" },
 ];
+
+/**
+ * Bank details shown to donors, in display order, e.g. { label: "IBAN", value: "..." }.
+ * Everything here is PUBLIC (site and git history). Empty = donations closed.
+ */
+export const BANK_DETAILS: { label: string; value: string }[] = [];
 
 export const CONTACT = {
   email: null as string | null, // TODO: set campaign contact e-mail
