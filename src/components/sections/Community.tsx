@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import fs from "node:fs";
 import path from "node:path";
-import { BANK_DETAILS, CLUB, CONTACT, FAQ, MILESTONES, SPONSOR_TYPES, TEAM, type Player } from "@/content/site";
+import { CLUB, CONTACT, FAQ, MILESTONES, REVOLUT_URL, SPONSOR_TYPES, TEAM, type Player } from "@/content/site";
 import { Reveal } from "@/components/site/Reveal";
 import { TimelineRail } from "@/components/site/Motion";
 
@@ -104,19 +104,15 @@ export function DonateBox() {
         {AMOUNTS.map((a) => <span key={a} className="border border-line px-4 py-2 font-mono">€{a}</span>)}
         <span className="border border-line px-4 py-2 font-mono text-dim">Custom</span>
       </div>
-      {BANK_DETAILS.length > 0 ? (
-        <div className="mt-5 border border-ember/60 p-4">
-          <p className="font-semibold">Direct bank transfer</p>
-          <dl className="mt-3 grid gap-3">
-            {BANK_DETAILS.map((d) => (
-              <div key={d.label}><dt className="font-mono text-[11px] uppercase tracking-wider text-dim">{d.label}</dt><dd className="select-all break-all font-mono">{d.value}</dd></div>
-            ))}
-          </dl>
-          <p className="mt-3 text-sm text-dim">The account is held by one of the organizers. Add your nickname to the transfer reference so we can identify it. Your bank may charge transfer or conversion fees.</p>
+      <div className="mt-5 grid items-center gap-5 border border-ember/60 p-4 sm:grid-cols-[1fr_auto]">
+        <div>
+          <p><strong>Message {CONTACT.discordName} on Discord first</strong>, then send your contribution through Revolut.</p>
+          <a href={REVOLUT_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block bg-ember px-6 py-3 font-semibold text-black hover:bg-blood hover:text-white">Contribute with Revolut</a>
+          <p className="mt-3 break-all font-mono text-sm">{REVOLUT_URL.replace("https://", "")}</p>
+          <p className="mt-3 text-sm text-dim">You do not need a Revolut account. Add your nickname to the payment note so we can identify it. The account belongs to {CONTACT.discordName}, one of the organizers. Your bank or card may charge fees.</p>
         </div>
-      ) : (
-        <p className="mt-5 border border-ember/60 p-4">Want to help? <strong>Message {CONTACT.discordName} on Discord first.</strong> <span className="text-dim">Contributions are made by direct bank transfer, and the account details will be published here later.</span></p>
-      )}
+        <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/revolut-qr.png`} alt={`QR code for ${REVOLUT_URL}`} width={180} height={180} unoptimized className="mx-auto" />
+      </div>
       <p className="mt-4 text-sm text-dim">Giving is always optional. Can&apos;t donate? Sharing our journey helps too. No amount guarantees the trip. <Link href="/transparency#policy" className="text-ember underline">How funds are held and released</Link>.</p>
     </div>
   );

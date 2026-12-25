@@ -49,7 +49,7 @@ export function Dashboard() {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-dim">Last financial update: {FUNDS.lastUpdate ?? "no contributions recorded yet"}. Raised is net of bank and conversion fees. Figures come only from the bank account statement.</p>
+      <p className="mt-3 text-xs text-dim">Last financial update: {FUNDS.lastUpdate ?? "no contributions recorded yet"}. Raised is net of bank and conversion fees. Figures come only from the Revolut account statement.</p>
     </div>
   );
 }
@@ -81,10 +81,10 @@ export function Ledger() {
 
 export function PolicyDraft() {
   const items: [string, string][] = [
-    ["How funds are held", "Contributions go by direct bank transfer to an international account held by one of the organizers. We chose this to avoid platform fees. It also means no payment platform or independent host holds the money, so we publish what comes in and what goes out."],
+    ["How funds are held", "Contributions go directly to a Revolut account held by Tiba, one of the organizers. We chose this to keep fees low. It also means no independent host holds the money, so we publish what comes in and what goes out."],
     ["Release by milestones", "No money is spent before the goal is reached. Once it is, funds are paid out only against real expenses with receipts, and every payment appears in the public ledger."],
-    ["If the goal is not reached", "At the decision checkpoint (about six months before QHLAN) we plan to offer to return contributions by bank transfer instead of spending them."],
-    ["Limits on refunds", "Returns are made manually by bank transfer. Bank and currency conversion fees may not be recoverable, and we may need to contact you to confirm where to send the money."],
+    ["If the goal is not reached", "At the decision checkpoint (about six months before QHLAN) we plan to offer to return contributions through Revolut or bank transfer instead of spending them."],
+    ["Limits on refunds", "Returns are made manually, through Revolut or bank transfer. Bank and currency conversion fees may not be recoverable, and we may need to contact you to confirm where to send the money."],
     ["Still to be decided", "What happens if the event is cancelled, if a player cannot travel, or if money is still left after the trip costs. We will publish the decision here."],
   ];
   return (

@@ -105,8 +105,8 @@ export const FAQ = [
   { q: "Are you asking the community to pay for the whole trip?", a: "No. Our goal is €4,000, or €1,000 per player, and it goes to the flights first. If there is money left after that, it helps with an Airbnb, hardware rental and other trip costs. The players pay for whatever is not covered." },
   { q: "Why is travel so expensive for Brazilian players?", a: "Flights from São Paulo to Stockholm are costly, and the exchange rate multiplies every euro. Between work, family and everyday expenses, a trip like this is hard to fund alone." },
   { q: "Are the numbers final?", a: "No. €4,000 is our goal, but we cannot know the real cost of the trip until the QHLAN 2028 dates and venue are announced. We will share real prices when we have them." },
-  { q: "How do I know my money is used properly?", a: "Our Financial Transparency page lists what came in and every expense, with the receipt where available. Donations shown are only those checked against the bank account statement." },
-  { q: "What if the goal is not reached, the event is cancelled, or a player cannot travel?", a: "Our proposed policy: contributions go by direct transfer to an international bank account held by one of the organizers, and are spent only as milestones are reached. There is no payment platform or independent host in between. If the goal is not reached by the decision checkpoint, we plan to return contributions by bank transfer (bank and conversion fees may not be recoverable). This is a draft pending organizer confirmation. See Financial Transparency." },
+  { q: "How do I know my money is used properly?", a: "Our Financial Transparency page lists what came in and every expense, with the receipt where available. Donations shown are only those checked against the Revolut account statement." },
+  { q: "What if the goal is not reached, the event is cancelled, or a player cannot travel?", a: "Our proposed policy: contributions go directly to a Revolut account held by Tiba, one of the organizers, and are spent only as milestones are reached. No independent host holds the money. If the goal is not reached by the decision checkpoint, we plan to return contributions through Revolut or bank transfer (bank and conversion fees may not be recoverable). This is a draft pending organizer confirmation. See Financial Transparency." },
   { q: "Does reaching the goal mean the trip is guaranteed?", a: "No. Funding progress and travel booking are tracked separately. Flights count as booked only when a booking record is published." },
   { q: "Can I help without donating?", a: "Absolutely. Sharing our journey, joining the Discord and following the updates all help. There is never any pressure to give." },
 ];
@@ -118,11 +118,8 @@ export const SPONSOR_TYPES = [
   { title: "Travel partnerships", detail: "Travel services, baggage or transport support.", kind: "in-kind" },
 ];
 
-/**
- * Bank details shown to donors, in display order, e.g. { label: "IBAN", value: "..." }.
- * Everything here is PUBLIC (site and git history). Empty = donations closed.
- */
-export const BANK_DETAILS: { label: string; value: string }[] = [];
+/** Public payment link. public/revolut-qr.png encodes this exact URL: regenerate it if the link changes. */
+export const REVOLUT_URL = "https://revolut.me/tiagozemuner";
 
 export const CONTACT = {
   email: null as string | null, // TODO: set campaign contact e-mail

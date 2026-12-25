@@ -42,4 +42,4 @@ The static export is written to `out/`. Local development keeps the server-based
 - `src/content/supporters.ts`: verified supporters who consented to publication.
 - `public/team/`: player photos.
 
-Donations are made by direct bank transfer and stay closed until `BANK_DETAILS` is filled in `src/content/site.ts` (these details are public). Admin authentication is not connected; the admin page is informational. Never commit private donor information, credentials, or unredacted receipts.
+Donations go through the public Revolut link in `REVOLUT_URL` (`src/content/site.ts`). `public/revolut-qr.png` encodes the same link. Admin authentication is not connected; the admin page is informational. Never commit private donor information, credentials, or unredacted receipts.

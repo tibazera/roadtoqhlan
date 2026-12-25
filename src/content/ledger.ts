@@ -16,7 +16,7 @@ export type LedgerEntry = {
 };
 
 export const LEDGER: LedgerEntry[] = [];
-/** Verified figures. Update only from the bank account statement. */
+/** Verified figures. Update only from the Revolut account statement. */
 export const FUNDS = {
   grossDonationsEur: 0,
   feesEur: 0,
